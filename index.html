@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>urination</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --dark: #0F172A;
+      --sky: #0284C7;
+      --sky-light: #E0F2FE;
+      --sky-text: #0369A1;
+      --night: #1E293B;
+      --urgent: #DC2626;
+      --muted: #64748B;
+      --subtle: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--dark);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile-first shell centered on desktop */
+    #app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        background-color: #E2E8F0;
+      }
+      #app-shell {
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    /* Smooth modal animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.15s ease-out;
+    }
+    .modal-card {
+      animation: slideUp 0.18s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== TODAY TAB ==================== -->
+    <main id="tab-today" class="flex flex-col flex-1 px-4 pt-4 pb-20 h-screen max-h-[100dvh]">
+      <!-- Brand Title Bar -->
+      <header class="flex items-center justify-between gap-2 mb-2 shrink-0">
+        <h1 class="text-[36px] sm:text-[40px] font-extrabold text-[#0F172A] tracking-[-0.04em] leading-none">
+          urination
+        </h1>
+        <div class="flex items-center gap-1.5">
+          <!-- Gear button to configure Supabase URL/Key in localStorage -->
+          <button
+            id="btn-config"
+            type="button"
+            title="Supabase Settings"
+            aria-label="Supabase Settings"
+            class="p-2 rounded-full bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#334155] transition active:scale-95"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <button
+            id="btn-auth-pill"
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0369A1] text-[13px] font-semibold tracking-[-0.01em] transition active:scale-95"
+          >
+            Sign In
+          </button>
+
+          <button
+            id="btn-format-pill"
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#334155] text-[13px] font-semibold transition active:scale-95"
+          >
+            24h
+          </button>
+        </div>
+      </header>
+
+      <!-- Profile + Date Row -->
+      <section class="flex items-center gap-2.5 mb-3 shrink-0">
+        <div
+          id="profile-avatar"
+          class="w-10 h-10 rounded-[10px] bg-[#0F172A] flex items-center justify-center text-white text-[13px] font-extrabold shrink-0"
+        >
+          LG
+        </div>
+        <div class="flex-1 min-w-0">
+          <div id="profile-name" class="text-[20px] sm:text-[22px] font-bold text-[#0F172A] tracking-[-0.02em] leading-tight truncate">
+            Local Guest
+          </div>
+          <div id="profile-subtitle" class="text-[13px] text-[#64748B] leading-snug truncate">
+            Loading…
+          </div>
+        </div>
+      </section>
+
+      <!-- Timer + Primary Log Button Row -->
+      <section class="flex items-stretch gap-2.5 mb-2.5 shrink-0">
+        <div class="flex-1 min-w-0 bg-white rounded-2xl px-3.5 py-3 border border-[#E2E8F0] flex flex-col justify-center">
+          <div id="timer-value" class="text-[28px] font-bold text-[#0284C7] tabular-nums tracking-[-0.03em] leading-tight truncate">
+            --
+          </div>
+          <div id="timer-meta" class="text-[12px] text-[#64748B] mt-0.5 truncate">
+            No entries yet
+          </div>
+        </div>
+
+        <button
+          id="btn-log-pee"
+          type="button"
+          class="bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-[16px] tracking-[-0.01em] px-5 rounded-2xl flex items-center justify-center shrink-0 transition active:scale-95 active:opacity-90 shadow-sm"
+        >
+          + Log Pee
+        </button>
+      </section>
+
+      <!-- Optional Quick Tags (shown after logging an entry) -->
+      <section id="tag-bar" class="hidden bg-[#F1F5F9] rounded-xl p-2.5 mb-2 shrink-0">
+        <div class="text-[11px] font-semibold text-[#64748B] mb-1.5">Optional tag:</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-vol="small" class="tag-vol-btn px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#334155] capitalize transition active:scale-95">
+            small
+          </button>
+          <button type="button" data-vol="normal" class="tag-vol-btn px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#334155] capitalize transition active:scale-95">
+            normal
+          </button>
+          <button type="button" data-vol="large" class="tag-vol-btn px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#334155] capitalize transition active:scale-95">
+            large
+          </button>
+          <button type="button" id="tag-urgent-btn" class="px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#334155] transition active:scale-95">
+            Urgent
+          </button>
+        </div>
+      </section>
+
+      <!-- List Header -->
+      <div class="flex items-baseline justify-between mt-1 mb-1.5 shrink-0">
+        <h2 class="text-[16px] font-bold text-[#0F172A] tracking-[-0.015em]">Today's Log</h2>
+        <span class="text-[12px] text-[#94A3B8]">Tap trash icon to delete</span>
+      </div>
+
+      <!-- Today's Chronological List -->
+      <div id="today-list" class="scroll-area flex-1 overflow-y-auto pr-0.5 space-y-[7px]">
+        <!-- Rows rendered dynamically -->
+      </div>
+
+      <!-- Bottom Dark Summary Card -->
+      <section class="flex bg-[#0F172A] rounded-2xl py-3.5 mt-2 shrink-0">
+        <div class="flex-1 flex flex-col items-center">
+          <div id="today-sum-total" class="text-white text-[20px] font-bold tabular-nums tracking-[-0.02em]">0</div>
+          <div class="text-[#94A3B8] text-[12px] mt-0.5">Total</div>
+        </div>
+        <div class="w-px bg-[#334155]"></div>
+        <div class="flex-1 flex flex-col items-center">
+          <div id="today-sum-dn" class="text-white text-[20px] font-bold tabular-nums tracking-[-0.02em]">0 / 0</div>
+          <div class="text-[#94A3B8] text-[12px] mt-0.5">Day / Night</div>
+        </div>
+        <div class="w-px bg-[#334155]"></div>
+        <div class="flex-1 flex flex-col items-center">
+          <div id="today-sum-gap" class="text-white text-[20px] font-bold tabular-nums tracking-[-0.02em]">--</div>
+          <div class="text-[#94A3B8] text-[12px] mt-0.5">Avg Gap</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== HISTORY TAB ==================== -->
+    <main id="tab-history" class="hidden flex-col flex-1 px-4 pt-4 pb-20 h-screen max-h-[100dvh] overflow-y-auto scroll-area">
+      <!-- Brand Title Bar -->
+      <header class="flex items-center justify-between gap-2 mb-1.5 shrink-0">
+        <h1 class="text-[36px] sm:text-[40px] font-extrabold text-[#0F172A] tracking-[-0.04em] leading-none">
+          urination
+        </h1>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-export-csv"
+            type="button"
+            title="Export CSV"
+            class="px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] hover:bg-[#F1F5F9] text-[#334155] text-[12px] font-semibold flex items-center gap-1 transition active:scale-95"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+            CSV
+          </button>
+          <button
+            id="btn-history-refresh"
+            type="button"
+            title="Refresh & Sync"
+            class="px-3 py-1.5 rounded-full bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#334155] text-[12px] font-semibold flex items-center gap-1 transition active:scale-95"
+          >
+            <svg id="refresh-icon" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Sync
+          </button>
+        </div>
+      </header>
+
+      <!-- Header + 7D / 30D Toggle -->
+      <section class="flex items-center justify-between gap-2 mb-3 shrink-0">
+        <div class="flex-1 min-w-0">
+          <h2 class="text-[22px] font-bold text-[#0F172A] tracking-[-0.02em] leading-tight">History &amp; Insights</h2>
+          <p id="history-range-label" class="text-[13px] text-[#64748B] mt-0.5 truncate">Last 7 days</p>
+        </div>
+        <div class="flex bg-[#E2E8F0] rounded-full p-[3px] shrink-0">
+          <button type="button" data-range="7" class="range-btn px-3 py-1 rounded-full text-[12px] font-bold bg-white text-[#0F172A] transition">
+            7D
+          </button>
+          <button type="button" data-range="30" class="range-btn px-3 py-1 rounded-full text-[12px] font-bold text-[#64748B] transition">
+            30D
+          </button>
+        </div>
+      </section>
+
+      <!-- Dark Summary Strip -->
+      <section class="flex bg-[#0F172A] rounded-2xl py-3 mb-3 shrink-0">
+        <div class="flex-1 flex flex-col items-center">
+          <div id="hist-sum-total" class="text-white text-[20px] font-bold tabular-nums tracking-[-0.02em]">0</div>
+          <div id="hist-sum-total-label" class="text-[#94A3B8] text-[11px] mt-0.5">Total (7D)</div>
+        </div>
+        <div class="w-px bg-[#334155]"></div>
+        <div class="flex-1 flex flex-col items-center">
+          <div id="hist-sum-avg" class="text-white text-[20px] font-bold tabular-nums tracking-[-0.02em]">0.0</div>
+          <div id="hist-sum-avg-label" class="text-[#94A3B8] text-[11px] mt-0.5">Avg / Active (0d)</div>
+        </div>
+        <div class="w-px bg-[#334155]"></div>
+        <div class="flex-1 flex flex-col items-center">
+          <div id="hist-sum-dn" class="text-white text-[20px] font-bold tabular-nums tracking-[-0.02em]">0 / 0</div>
+          <div class="text-[#94A3B8] text-[11px] mt-0.5">Day / Night</div>
+        </div>
+      </section>
+
+      <!-- Stacked Bar Chart -->
+      <section class="bg-white rounded-2xl p-3 border border-[#E2E8F0] mb-3.5 shrink-0">
+        <div class="flex items-center gap-3 mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-[9px] h-[9px] rounded-full bg-[#0284C7] inline-block"></span>
+            <span class="text-[11px] font-semibold text-[#475569]">Day</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-[9px] h-[9px] rounded-full bg-[#1E293B] inline-block"></span>
+            <span class="text-[11px] font-semibold text-[#475569]">Night</span>
+          </div>
+          <span id="chart-max-label" class="ml-auto text-[11px] text-[#94A3B8] tabular-nums">Max 1/day</span>
+        </div>
+
+        <div id="chart-bars" class="flex items-end h-[120px] gap-[3px]">
+          <!-- Bars rendered dynamically -->
+        </div>
+
+        <div class="text-[11px] text-[#94A3B8] text-center mt-1.5">
+          Tap a bar to inspect that day's logs
+        </div>
+      </section>
+
+      <!-- 2x2 Statistics Grid -->
+      <h3 id="stats-section-title" class="text-[16px] font-bold text-[#0F172A] tracking-[-0.015em] mb-2 shrink-0">
+        7-Day Statistics
+      </h3>
+      <section class="grid grid-cols-2 gap-2 mb-2 shrink-0">
+        <div class="bg-white rounded-[14px] p-3 border border-[#E2E8F0] min-w-0">
+          <div class="text-[12px] font-semibold text-[#64748B]">Avg Gap</div>
+          <div id="stat-avg-gap" class="text-[20px] font-bold text-[#0F172A] tabular-nums mt-0.5">--</div>
+          <div id="stat-cal-avg" class="text-[11px] text-[#94A3B8] mt-0.5 truncate">Calendar avg: 0.0/d</div>
+        </div>
+        <div class="bg-white rounded-[14px] p-3 border border-[#E2E8F0] min-w-0">
+          <div class="text-[12px] font-semibold text-[#64748B]">Night Trips</div>
+          <div id="stat-avg-night" class="text-[20px] font-bold text-[#0F172A] tabular-nums mt-0.5">0.0/night</div>
+          <div id="stat-zero-night" class="text-[11px] text-[#94A3B8] mt-0.5 truncate">0-night days: --</div>
+        </div>
+        <div class="bg-white rounded-[14px] p-3 border border-[#E2E8F0] min-w-0">
+          <div class="text-[12px] font-semibold text-[#64748B]">Urgent Rate</div>
+          <div id="stat-urgent-pct" class="text-[20px] font-bold text-[#0F172A] tabular-nums mt-0.5">0%</div>
+          <div id="stat-urgent-count" class="text-[11px] text-[#94A3B8] mt-0.5 truncate">0 tagged urgent</div>
+        </div>
+        <div class="bg-white rounded-[14px] p-3 border border-[#E2E8F0] min-w-0">
+          <div class="text-[12px] font-semibold text-[#64748B]">Short Gaps (&lt;30m)</div>
+          <div id="stat-short-gaps" class="text-[20px] font-bold text-[#0F172A] tabular-nums mt-0.5">0</div>
+          <div id="stat-peak" class="text-[11px] text-[#94A3B8] mt-0.5 truncate">Peak: --</div>
+        </div>
+      </section>
+
+      <!-- Volume Breakdown -->
+      <section class="bg-white rounded-[14px] p-3 border border-[#E2E8F0] mb-3.5 shrink-0">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[12px] font-semibold text-[#64748B]">Volume Breakdown</span>
+          <span id="vol-tagged-total" class="text-[11px] text-[#94A3B8] tabular-nums">0 tagged</span>
+        </div>
+        <div class="flex gap-2">
+          <div id="vol-small" class="flex-1 text-center bg-[#F1F5F9] text-[#0F172A] text-[12px] font-semibold py-1.5 rounded-[10px] tabular-nums">Small: 0</div>
+          <div id="vol-normal" class="flex-1 text-center bg-[#F1F5F9] text-[#0F172A] text-[12px] font-semibold py-1.5 rounded-[10px] tabular-nums">Normal: 0</div>
+          <div id="vol-large" class="flex-1 text-center bg-[#F1F5F9] text-[#0F172A] text-[12px] font-semibold py-1.5 rounded-[10px] tabular-nums">Large: 0</div>
+        </div>
+      </section>
+
+      <!-- Selected Day Entries (expanded when tapping a bar) -->
+      <section id="selected-day-section" class="hidden pb-6 shrink-0">
+        <div class="flex items-center justify-between mb-1.5">
+          <h3 id="selected-day-title" class="text-[16px] font-bold text-[#0F172A] tracking-[-0.015em]"></h3>
+          <button id="btn-hide-day" type="button" class="text-[13px] font-bold text-[#0284C7] hover:underline">
+            Hide
+          </button>
+        </div>
+        <div id="selected-day-list" class="space-y-1.5">
+          <!-- Selected day rows rendered dynamically -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FIXED BOTTOM TAB BAR ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-[#E2E8F0] flex z-30 pb-[env(safe-area-inset-bottom)]">
+      <button
+        type="button"
+        data-tab="today"
+        class="tab-btn flex-1 flex flex-col items-center justify-center py-2 text-[#0284C7] transition"
+      >
+        <svg id="icon-today" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+        </svg>
+        <span class="text-[11px] font-semibold mt-0.5">Today</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="history"
+        class="tab-btn flex-1 flex flex-col items-center justify-center py-2 text-[#64748B] transition"
+      >
+        <svg id="icon-history" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[11px] font-semibold mt-0.5">History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 bg-[#0F172A]/55 flex items-center justify-center p-5 modal-backdrop">
+    <div class="w-full max-w-[380px] bg-white rounded-2xl p-5 space-y-3 modal-card shadow-xl">
+      <div>
+        <h3 id="auth-modal-title" class="text-[18px] font-bold text-[#0F172A]">Sign In to Sync</h3>
+        <p class="text-[13px] text-[#64748B] mt-1">
+          Your local logs stay on this device and sync to Supabase once signed in.
+        </p>
+      </div>
+
+      <div id="auth-error-box" class="hidden text-[12px] font-medium text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2"></div>
+      <div id="auth-info-box" class="hidden text-[12px] font-medium text-[#0369A1] bg-[#E0F2FE] border border-[#BAE6FD] rounded-lg px-3 py-2"></div>
+
+      <form id="auth-form" class="space-y-3">
+        <input
+          id="auth-email"
+          type="email"
+          autocomplete="email"
+          placeholder="Email"
+          required
+          class="w-full border border-[#CBD5E1] rounded-[10px] px-3 py-2.5 text-[15px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+        />
+        <input
+          id="auth-password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Password"
+          required
+          class="w-full border border-[#CBD5E1] rounded-[10px] px-3 py-2.5 text-[15px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+        />
+        <button
+          id="auth-submit-btn"
+          type="submit"
+          class="w-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-[15px] rounded-[10px] py-3 transition active:scale-[0.98]"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <button id="auth-switch-btn" type="button" class="w-full text-center text-[#0284C7] font-semibold text-[13px]">
+        Need an account? Sign up
+      </button>
+
+      <button id="auth-cancel-btn" type="button" class="w-full text-center text-[#64748B] text-[13px]">
+        Continue Local Only
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT MODAL ==================== -->
+  <div id="modal-account" class="hidden fixed inset-0 z-50 bg-[#0F172A]/55 flex items-center justify-center p-5 modal-backdrop">
+    <div class="w-full max-w-[360px] bg-white rounded-2xl p-5 space-y-3 modal-card shadow-xl">
+      <h3 class="text-[18px] font-bold text-[#0F172A]">Account</h3>
+      <p id="account-email-text" class="text-[14px] text-[#475569] break-all"></p>
+      <div class="flex gap-2 pt-2">
+        <button id="account-cancel-btn" type="button" class="flex-1 py-2.5 rounded-[10px] bg-[#F1F5F9] text-[#334155] font-semibold text-[14px]">
+          Cancel
+        </button>
+        <button id="account-signout-btn" type="button" class="flex-1 py-2.5 rounded-[10px] bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-[14px]">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRM MODAL ==================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-[#0F172A]/55 flex items-center justify-center p-5 modal-backdrop">
+    <div class="w-full max-w-[340px] bg-white rounded-2xl p-5 space-y-3 modal-card shadow-xl">
+      <h3 class="text-[18px] font-bold text-[#0F172A]">Delete Entry</h3>
+      <p id="confirm-message" class="text-[14px] text-[#475569]">Remove this log entry?</p>
+      <div class="flex gap-2 pt-2">
+        <button id="confirm-cancel-btn" type="button" class="flex-1 py-2.5 rounded-[10px] bg-[#F1F5F9] text-[#334155] font-semibold text-[14px]">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn" type="button" class="flex-1 py-2.5 rounded-[10px] bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-[14px]">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUPABASE CONFIG MODAL ==================== -->
+  <div id="modal-config" class="hidden fixed inset-0 z-50 bg-[#0F172A]/55 flex items-center justify-center p-5 modal-backdrop">
+    <div class="w-full max-w-[380px] bg-white rounded-2xl p-5 space-y-3 modal-card shadow-xl">
+      <div>
+        <h3 class="text-[18px] font-bold text-[#0F172A]">Supabase Connection</h3>
+        <p class="text-[12px] text-[#64748B] mt-1">
+          Saved in this browser's localStorage. You can also hardcode them at the top of <code>index.html</code> for GitHub Pages.
+        </p>
+      </div>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-[#64748B] mb-1">SUPABASE_URL</label>
+          <input
+            id="cfg-url"
+            type="url"
+            placeholder="https://your-project.supabase.co"
+            class="w-full border border-[#CBD5E1] rounded-[10px] px-3 py-2 text-[13px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+          />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-[#64748B] mb-1">SUPABASE_ANON_KEY</label>
+          <input
+            id="cfg-key"
+            type="text"
+            placeholder="your-publishable-or-anon-key"
+            class="w-full border border-[#CBD5E1] rounded-[10px] px-3 py-2 text-[13px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+          />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="cfg-cancel-btn" type="button" class="flex-1 py-2.5 rounded-[10px] bg-[#F1F5F9] text-[#334155] font-semibold text-[14px]">
+          Cancel
+        </button>
+        <button id="cfg-save-btn" type="button" class="flex-1 py-2.5 rounded-[10px] bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-[14px]">
+          Save &amp; Connect
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast message -->
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#0F172A] text-white text-[13px] font-semibold px-4 py-2 rounded-full shadow-lg"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION (GitHub Pages)
+    //    Paste your EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    //    inside the quotes below before uploading to GitHub Pages.
+    //    Alternatively, tap the gear icon in the app to save them in localStorage.
+    // =========================================================================
+    const SUPABASE_URL = 'https://nkwlcidakbyiqnebxltg.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_GzUN5ptNIlVNCyCktnttFg_z5t-h5gk';
+
+    // =========================================================================
+    // 2. CONSTANTS & STATE
+    // =========================================================================
+    const STORAGE_KEY = 'urination_logs_v1';
+    const CFG_URL_KEY = 'urination_supabase_url';
+    const CFG_KEY_KEY = 'urination_supabase_key';
+    const FORMAT_KEY = 'urination_use_24h';
+
+    const DAY_START_HOUR = 6;   // 06:00
+    const NIGHT_START_HOUR = 22; // 22:00
+    const SHORT_GAP_MS = 30 * 60 * 1000; // 30 minutes
+
+    let supabaseClient = null;
+    let currentUser = null;
+    let logs = [];
+    let use24h = localStorage.getItem(FORMAT_KEY) !== 'false';
+    let lastLoggedId = null;
+    let activeTab = 'today';
+    let historyRange = 7;
+    let selectedDateKey = null;
+    let authMode = 'signin';
+    let pendingDeleteId = null;
+    let syncing = false;
+    let toastTimer = null;
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    function generateUUID() {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+      }
+      // Fallback UUID v4 generator for older browsers
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0;
+        const v = c === 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      });
+    }
+
+    function getLocalDateKey(isoOrDate) {
+      const d = typeof isoOrDate === 'string' ? new Date(isoOrDate) : isoOrDate;
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isNightTime(iso) {
+      const hour = new Date(iso).getHours();
+      return hour >= NIGHT_START_HOUR || hour < DAY_START_HOUR;
+    }
+
+    function formatDuration(ms) {
+      if (ms < 0) return '0m';
+      const totalSec = Math.floor(ms / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) return `${hrs}h ${mins}m`;
+      if (mins > 0) return `${mins}m ${secs}s`;
+      return `${secs}s`;
+    }
+
+    function formatGap(ms) {
+      const totalMin = Math.max(0, Math.round(ms / 60000));
+      const hrs = Math.floor(totalMin / 60);
+      const mins = totalMin % 60;
+      if (hrs > 0) return `${hrs}h ${mins}m`;
+      return `${mins}m`;
+    }
+
+    function formatTime(iso, is24h) {
+      return new Date(iso).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: !is24h,
+      });
+    }
+
+    function formatShortDayLabel(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString([], { weekday: 'short' }).slice(0, 2);
+    }
+
+    function formatHeaderDate(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString([], {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
+    }
+
+    function getDisplayName(user) {
+      if (!user) return 'Local Guest';
+      const meta = user.user_metadata || {};
+      const name = (meta.full_name || meta.name || '').trim();
+      return name || (user.email ? user.email.split('@')[0] : 'Account');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function sortLogs(list) {
+      return [...list].sort(
+        (a, b) => new Date(b.logged_at).getTime() - new Date(a.logged_at).getTime()
+      );
+    }
+
+    // =========================================================================
+    // 4. LOCAL STORAGE & SUPABASE SYNC
+    // =========================================================================
+    function getEffectiveConfig() {
+      const url = (SUPABASE_URL || localStorage.getItem(CFG_URL_KEY) || '').trim();
+      const key = (SUPABASE_ANON_KEY || localStorage.getItem(CFG_KEY_KEY) || '').trim();
+      return { url, key };
+    }
+
+    function initSupabase() {
+      const { url, key } = getEffectiveConfig();
+      if (!url || !key || typeof window.supabase === 'undefined') {
+        supabaseClient = null;
+        return false;
+      }
+      try {
+        supabaseClient = window.supabase.createClient(url, key, {
+          auth: {
+            autoRefreshToken: true,
+            persistSession: true,
+            detectSessionInUrl: true,
+          },
+        });
+        return true;
+      } catch (err) {
+        console.warn('Supabase init failed:', err);
+        supabaseClient = null;
+        return false;
+      }
+    }
+
+    function loadLocalLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? sortLogs(parsed) : [];
+      } catch (err) {
+        console.warn('Failed to load local logs:', err);
+        return [];
+      }
+    }
+
+    function saveLocalLogs(nextLogs) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextLogs));
+      } catch (err) {
+        console.warn('Failed to save local logs:', err);
+      }
+    }
+
+    async function syncWithSupabase() {
+      logs = loadLocalLogs();
+      if (!supabaseClient || !currentUser) {
+        renderAll();
+        return;
+      }
+
+      syncing = true;
+      renderTodayHeader();
+      const refreshIcon = document.getElementById('refresh-icon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      try {
+        const userId = currentUser.id;
+
+        // 1. Upload unsynced local entries
+        const unsynced = logs.filter((item) => !item.synced);
+        if (unsynced.length > 0) {
+          const rows = unsynced.map((item) => ({
+            id: item.id,
+            user_id: userId,
+            logged_at: item.logged_at,
+            volume: item.volume ?? null,
+            urgent: Boolean(item.urgent),
+          }));
+          const { error: upsertError } = await supabaseClient
+            .from('pee_logs')
+            .upsert(rows, { onConflict: 'id' });
+          if (upsertError) {
+            console.error('Upsert error:', upsertError);
+          }
+        }
+
+        // 2. Fetch all remote rows for this user
+        const { data: remote, error } = await supabaseClient
+          .from('pee_logs')
+          .select('id, logged_at, volume, urgent')
+          .order('logged_at', { ascending: false });
+
+        if (error) {
+          console.error('Fetch error:', error);
+          showToast('Sync failed: ' + error.message);
+          return;
+        }
+
+        if (Array.isArray(remote)) {
+          logs = remote.map((r) => ({
+            id: r.id,
+            logged_at: r.logged_at,
+            volume: r.volume ?? null,
+            urgent: Boolean(r.urgent),
+            synced: true,
+          }));
+          saveLocalLogs(logs);
+        }
+      } catch (err) {
+        console.error('Sync exception:', err);
+      } finally {
+        syncing = false;
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+        renderAll();
+      }
+    }
+
+    async function addLog() {
+      const newEntry = {
+        id: generateUUID(),
+        logged_at: new Date().toISOString(),
+        volume: null,
+        urgent: false,
+        synced: false,
+      };
+
+      logs = sortLogs([newEntry, ...logs]);
+      lastLoggedId = newEntry.id;
+      saveLocalLogs(logs);
+      renderAll();
+      showToast('Logged!');
+
+      if (supabaseClient && currentUser) {
+        const { error } = await supabaseClient.from('pee_logs').insert({
+          id: newEntry.id,
+          user_id: currentUser.id,
+          logged_at: newEntry.logged_at,
+          volume: newEntry.volume,
+          urgent: newEntry.urgent,
+        });
+        if (!error) {
+          logs = logs.map((item) =>
+            item.id === newEntry.id ? { ...item, synced: true } : item
+          );
+          saveLocalLogs(logs);
+        } else {
+          console.error('Insert error:', error);
+        }
+      }
+    }
+
+    async function updateLog(id, patch) {
+      logs = sortLogs(
+        logs.map((item) =>
+          item.id === id ? { ...item, ...patch, synced: false } : item
+        )
+      );
+      saveLocalLogs(logs);
+      renderAll();
+
+      if (supabaseClient && currentUser) {
+        const { error } = await supabaseClient
+          .from('pee_logs')
+          .update(patch)
+          .eq('id', id)
+          .eq('user_id', currentUser.id);
+        if (!error) {
+          logs = logs.map((item) =>
+            item.id === id ? { ...item, synced: true } : item
+          );
+          saveLocalLogs(logs);
+        } else {
+          console.error('Update error:', error);
+        }
+      }
+    }
+
+    async function deleteLog(id) {
+      logs = logs.filter((item) => item.id !== id);
+      if (lastLoggedId === id) lastLoggedId = null;
+      saveLocalLogs(logs);
+      renderAll();
+      showToast('Entry deleted');
+
+      if (supabaseClient && currentUser) {
+        const { error } = await supabaseClient
+          .from('pee_logs')
+          .delete()
+          .eq('id', id)
+          .eq('user_id', currentUser.id);
+        if (error) {
+          console.error('Delete error:', error);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING — TODAY TAB
+    // =========================================================================
+    function renderTodayHeader() {
+      const authPill = document.getElementById('btn-auth-pill');
+      authPill.textContent = currentUser ? 'Account' : 'Sign In';
+
+      const formatPill = document.getElementById('btn-format-pill');
+      formatPill.textContent = use24h ? '24h' : '12h';
+
+      const displayName = getDisplayName(currentUser);
+      document.getElementById('profile-avatar').textContent = (
+        currentUser ? displayName : 'LG'
+      )
+        .slice(0, 2)
+        .toUpperCase();
+      document.getElementById('profile-name').textContent = displayName;
+
+      const dateStr = new Date().toLocaleDateString([], {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
+      const statusStr = syncing
+        ? 'Syncing…'
+        : currentUser
+          ? `Synced · ${currentUser.email || ''}`
+          : 'Local only · Time since last pee';
+
+      document.getElementById('profile-subtitle').textContent = `${dateStr} · ${statusStr}`;
+    }
+
+    function renderTimer() {
+      const latest = logs[0] || null;
+      const timerEl = document.getElementById('timer-value');
+      const metaEl = document.getElementById('timer-meta');
+      if (!latest) {
+        timerEl.textContent = '--';
+        metaEl.textContent = 'No entries yet';
+        return;
+      }
+      timerEl.textContent = formatDuration(
+        Date.now() - new Date(latest.logged_at).getTime()
+      );
+      metaEl.textContent = `Last at ${formatTime(latest.logged_at, use24h)}`;
+    }
+
+    function renderTodayTab() {
+      renderTodayHeader();
+      renderTimer();
+
+      const todayKey = getLocalDateKey(new Date());
+      const todayLogs = logs.filter((l) => getLocalDateKey(l.logged_at) === todayKey);
+
+      // Quick tags bar
+      const tagBar = document.getElementById('tag-bar');
+      const lastEntry = lastLoggedId
+        ? todayLogs.find((item) => item.id === lastLoggedId)
+        : null;
+
+      if (lastEntry) {
+        tagBar.classList.remove('hidden');
+        document.querySelectorAll('.tag-vol-btn').forEach((btn) => {
+          const vol = btn.getAttribute('data-vol');
+          const active = lastEntry.volume === vol;
+          btn.className = active
+            ? 'tag-vol-btn px-3 py-1 rounded-full bg-[#0284C7] border border-[#0284C7] text-[12px] font-semibold text-white capitalize transition active:scale-95'
+            : 'tag-vol-btn px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#334155] capitalize transition active:scale-95';
+        });
+        const urgentBtn = document.getElementById('tag-urgent-btn');
+        urgentBtn.className = lastEntry.urgent
+          ? 'px-3 py-1 rounded-full bg-[#DC2626] border border-[#DC2626] text-[12px] font-semibold text-white transition active:scale-95'
+          : 'px-3 py-1 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#334155] transition active:scale-95';
+      } else {
+        tagBar.classList.add('hidden');
+      }
+
+      // List
+      const listEl = document.getElementById('today-list');
+      if (todayLogs.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full min-h-[160px] flex items-center justify-center text-center text-[#94A3B8] text-[14px] px-4">
+            No entries yet today. Tap "+ Log Pee" above.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = todayLogs
+          .map((item, idx) => {
+            const num = todayLogs.length - idx;
+            const prev = todayLogs[idx + 1];
+            const gapLabel = prev
+              ? formatGap(
+                  new Date(item.logged_at).getTime() -
+                    new Date(prev.logged_at).getTime()
+                )
+              : 'First';
+            const night = isNightTime(item.logged_at);
+            const badgeClass = night
+              ? 'bg-[#1E293B] text-[#F8FAFC]'
+              : 'bg-[#E0F2FE] text-[#0369A1]';
+            const timeLabel = formatTime(item.logged_at, use24h);
+
+            return `
+              <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2.5 border border-[#E2E8F0] gap-2">
+                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                  <span class="text-[12px] font-bold text-[#94A3B8] w-6 tabular-nums">#${num}</span>
+                  <span class="text-[15px] font-bold text-[#0F172A] tabular-nums">${timeLabel}</span>
+                  <span class="px-1.5 py-0.5 rounded-[6px] text-[10px] font-bold ${badgeClass}">${night ? 'Night' : 'Day'}</span>
+                  ${item.volume ? `<span class="text-[11px] text-[#475569] capitalize">${item.volume}</span>` : ''}
+                  ${item.urgent ? `<span class="text-[11px] text-[#DC2626] font-bold">urgent</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[13px] font-medium text-[#64748B] tabular-nums">${gapLabel}</span>
+                  <button
+                    type="button"
+                    data-delete-id="${item.id}"
+                    data-delete-time="${timeLabel}"
+                    title="Delete entry"
+                    class="btn-delete-row p-1.5 rounded-lg text-[#94A3B8] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // Summary card
+      const total = todayLogs.length;
+      const nightCount = todayLogs.filter((l) => isNightTime(l.logged_at)).length;
+      const dayCount = total - nightCount;
+      let avgGapLabel = '--';
+      if (total >= 2) {
+        const newest = new Date(todayLogs[0].logged_at).getTime();
+        const oldest = new Date(todayLogs[todayLogs.length - 1].logged_at).getTime();
+        avgGapLabel = formatGap((newest - oldest) / (total - 1));
+      }
+
+      document.getElementById('today-sum-total').textContent = String(total);
+      document.getElementById('today-sum-dn').textContent = `${dayCount} / ${nightCount}`;
+      document.getElementById('today-sum-gap').textContent = avgGapLabel;
+    }
+
+    // =========================================================================
+    // 6. RENDERING — HISTORY TAB
+    // =========================================================================
+    function buildChartBuckets(range) {
+      const grouped = new Map();
+      for (const entry of logs) {
+        const key = getLocalDateKey(entry.logged_at);
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(entry);
+      }
+
+      const result = [];
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      for (let i = range - 1; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const key = getLocalDateKey(d);
+        const entries = sortLogs(grouped.get(key) || []);
+        const nightCount = entries.filter((e) => isNightTime(e.logged_at)).length;
+        const dayCount = entries.length - nightCount;
+        result.push({
+          dateKey: key,
+          dayCount,
+          nightCount,
+          total: entries.length,
+          entries,
+        });
+      }
+      return result;
+    }
+
+    function renderHistoryTab() {
+      const buckets = buildChartBuckets(historyRange);
+
+      // Range toggle styles
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        const r = Number(btn.getAttribute('data-range'));
+        const active = r === historyRange;
+        btn.className = active
+          ? 'range-btn px-3 py-1 rounded-full text-[12px] font-bold bg-white text-[#0F172A] shadow-xs transition'
+          : 'range-btn px-3 py-1 rounded-full text-[12px] font-bold text-[#64748B] transition';
+      });
+
+      const first = formatHeaderDate(buckets[0].dateKey).replace(/^[A-Za-z]+,\s*/, '');
+      const last = formatHeaderDate(buckets[buckets.length - 1].dateKey).replace(/^[A-Za-z]+,\s*/, '');
+      document.getElementById('history-range-label').textContent =
+        `${first} – ${last} · Day (06–22) vs Night`;
+
+      // Stats
+      const entriesInRange = buckets.flatMap((b) => b.entries);
+      const total = entriesInRange.length;
+      const night = entriesInRange.filter((e) => isNightTime(e.logged_at)).length;
+      const day = total - night;
+
+      const activeBuckets = buckets.filter((b) => b.total > 0);
+      const activeDaysCount = activeBuckets.length;
+      const activeAvg = activeDaysCount > 0 ? (total / activeDaysCount).toFixed(1) : '0.0';
+      const calendarAvg = (total / historyRange).toFixed(1);
+      const avgNight = activeDaysCount > 0 ? (night / activeDaysCount).toFixed(1) : '0.0';
+      const zeroNightDays = activeBuckets.filter((b) => b.nightCount === 0).length;
+      const zeroNightPct = activeDaysCount > 0 ? `${Math.round((zeroNightDays / activeDaysCount) * 100)}%` : '--';
+
+      const urgentCount = entriesInRange.filter((e) => e.urgent).length;
+      const urgentPct = total > 0 ? `${Math.round((urgentCount / total) * 100)}%` : '0%';
+
+      const sortedAsc = [...entriesInRange].sort(
+        (a, b) => new Date(a.logged_at).getTime() - new Date(b.logged_at).getTime()
+      );
+      let gapSum = 0;
+      let gapCount = 0;
+      let shortGaps = 0;
+      for (let i = 1; i < sortedAsc.length; i++) {
+        const gap =
+          new Date(sortedAsc[i].logged_at).getTime() -
+          new Date(sortedAsc[i - 1].logged_at).getTime();
+        if (gap >= 0 && gap <= 24 * 60 * 60 * 1000) {
+          gapSum += gap;
+          gapCount += 1;
+          if (gap < SHORT_GAP_MS) shortGaps += 1;
+        }
+      }
+      const avgGap = gapCount > 0 ? formatGap(gapSum / gapCount) : '--';
+
+      let peakBucket = null;
+      for (const b of activeBuckets) {
+        if (!peakBucket || b.total > peakBucket.total) peakBucket = b;
+      }
+      const peakLabel = peakBucket
+        ? `${formatHeaderDate(peakBucket.dateKey).replace(/^[A-Za-z]+,\s*/, '')} (${peakBucket.total})`
+        : '--';
+
+      let small = 0;
+      let normal = 0;
+      let large = 0;
+      for (const e of entriesInRange) {
+        if (e.volume === 'small') small += 1;
+        else if (e.volume === 'normal') normal += 1;
+        else if (e.volume === 'large') large += 1;
+      }
+      const taggedTotal = small + normal + large;
+
+      // Dark summary strip
+      document.getElementById('hist-sum-total').textContent = String(total);
+      document.getElementById('hist-sum-total-label').textContent = `Total (${historyRange}D)`;
+      document.getElementById('hist-sum-avg').textContent = activeAvg;
+      document.getElementById('hist-sum-avg-label').textContent = `Avg / Active (${activeDaysCount}d)`;
+      document.getElementById('hist-sum-dn').textContent = `${day} / ${night}`;
+
+      // Chart
+      const maxTotal = Math.max(1, ...buckets.map((b) => b.total));
+      document.getElementById('chart-max-label').textContent = `Max ${maxTotal}/day`;
+
+      document.getElementById('chart-bars').innerHTML = buckets
+        .map((b) => {
+          const barHeightPct = (b.total / maxTotal) * 100;
+          const isSelected = selectedDateKey === b.dateKey;
+          const showLabel =
+            historyRange === 7 ||
+            Number(b.dateKey.slice(-2)) % 5 === 0 ||
+            isSelected;
+          const label = showLabel
+            ? historyRange === 7
+              ? formatShortDayLabel(b.dateKey)
+              : b.dateKey.slice(-2)
+            : '';
+
+          const barInner =
+            b.total > 0
+              ? `
+                <div
+                  class="w-[80%] max-w-[24px] rounded-[4px] overflow-hidden flex flex-col ${isSelected ? 'ring-2 ring-[#0F172A]' : ''}"
+                  style="height: ${Math.max(barHeightPct, 6)}%"
+                >
+                  ${b.nightCount > 0 ? `<div style="flex: ${b.nightCount}; background: #1E293B;"></div>` : ''}
+                  ${b.dayCount > 0 ? `<div style="flex: ${b.dayCount}; background: #0284C7;"></div>` : ''}
+                </div>
+              `
+              : '';
+
+          return `
+            <button
+              type="button"
+              data-date-key="${b.dateKey}"
+              class="bar-col flex-1 h-full flex flex-col items-center justify-end cursor-pointer focus:outline-none"
+            >
+              <div class="flex-1 w-full flex items-end justify-center">
+                ${barInner}
+              </div>
+              <span class="text-[10px] text-[#64748B] mt-1 h-[14px] leading-none tabular-nums">${label}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      // Stats grid
+      document.getElementById('stats-section-title').textContent = `${historyRange}-Day Statistics`;
+      document.getElementById('stat-avg-gap').textContent = avgGap;
+      document.getElementById('stat-cal-avg').textContent = `Calendar avg: ${calendarAvg}/d`;
+      document.getElementById('stat-avg-night').textContent = `${avgNight}/night`;
+      document.getElementById('stat-zero-night').textContent = `0-night days: ${zeroNightPct}`;
+      document.getElementById('stat-urgent-pct').textContent = urgentPct;
+      document.getElementById('stat-urgent-count').textContent = `${urgentCount} tagged urgent`;
+      document.getElementById('stat-short-gaps').textContent = String(shortGaps);
+      document.getElementById('stat-peak').textContent = `Peak: ${peakLabel}`;
+
+      // Volume breakdown
+      document.getElementById('vol-tagged-total').textContent = `${taggedTotal} tagged`;
+      document.getElementById('vol-small').textContent = `Small: ${small}`;
+      document.getElementById('vol-normal').textContent = `Normal: ${normal}`;
+      document.getElementById('vol-large').textContent = `Large: ${large}`;
+
+      // Selected day section
+      const selectedSection = document.getElementById('selected-day-section');
+      const selectedBucket = selectedDateKey
+        ? buckets.find((b) => b.dateKey === selectedDateKey)
+        : null;
+
+      if (selectedBucket) {
+        selectedSection.classList.remove('hidden');
+        document.getElementById('selected-day-title').textContent =
+          `${formatHeaderDate(selectedBucket.dateKey)} (${selectedBucket.total})`;
+
+        const listEl = document.getElementById('selected-day-list');
+        if (selectedBucket.entries.length === 0) {
+          listEl.innerHTML = `<div class="text-center text-[#94A3B8] text-[14px] py-4">No entries on this day.</div>`;
+        } else {
+          listEl.innerHTML = selectedBucket.entries
+            .map((item) => {
+              const night = isNightTime(item.logged_at);
+              const timeLabel = formatTime(item.logged_at, use24h);
+              return `
+                <div class="flex items-center justify-between bg-white rounded-[10px] px-3 py-2 border border-[#E2E8F0]">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="text-[15px] font-bold text-[#0F172A] tabular-nums w-[52px]">${timeLabel}</span>
+                    <span class="text-[11px] font-bold ${night ? 'text-[#1E293B]' : 'text-[#0369A1]'}">${night ? 'Night' : 'Day'}</span>
+                    ${item.volume ? `<span class="text-[12px] text-[#475569] capitalize">${item.volume}</span>` : ''}
+                    ${item.urgent ? `<span class="text-[11px] font-bold text-[#DC2626]">Urgent</span>` : ''}
+                  </div>
+                  <button
+                    type="button"
+                    data-delete-id="${item.id}"
+                    data-delete-time="${timeLabel}"
+                    title="Delete entry"
+                    class="btn-delete-row p-1.5 rounded-lg text-[#94A3B8] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      } else {
+        selectedSection.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      renderTodayTab();
+      renderHistoryTab();
+    }
+
+    // =========================================================================
+    // 7. TAB SWITCHING & MODALS
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      const todayEl = document.getElementById('tab-today');
+      const historyEl = document.getElementById('tab-history');
+
+      if (tab === 'today') {
+        todayEl.classList.remove('hidden');
+        todayEl.classList.add('flex');
+        historyEl.classList.add('hidden');
+        historyEl.classList.remove('flex');
+      } else {
+        historyEl.classList.remove('hidden');
+        historyEl.classList.add('flex');
+        todayEl.classList.add('hidden');
+        todayEl.classList.remove('flex');
+        renderHistoryTab();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tab;
+        btn.classList.toggle('text-[#0284C7]', isActive);
+        btn.classList.toggle('text-[#64748B]', !isActive);
+      });
+    }
+
+    function openAuthModal(mode = 'signin') {
+      authMode = mode;
+      document.getElementById('auth-modal-title').textContent =
+        mode === 'signin' ? 'Sign In to Sync' : 'Create Sync Account';
+      document.getElementById('auth-submit-btn').textContent =
+        mode === 'signin' ? 'Sign In' : 'Sign Up';
+      document.getElementById('auth-switch-btn').textContent =
+        mode === 'signin'
+          ? 'Need an account? Sign up'
+          : 'Already have an account? Sign in';
+      document.getElementById('auth-error-box').classList.add('hidden');
+      document.getElementById('auth-info-box').classList.add('hidden');
+      document.getElementById('modal-auth').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('modal-auth').classList.add('hidden');
+    }
+
+    function openConfirmDelete(id, timeLabel) {
+      pendingDeleteId = id;
+      document.getElementById('confirm-message').textContent =
+        `Remove log from ${timeLabel}?`;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function exportCSV() {
+      if (logs.length === 0) {
+        showToast('No logs to export');
+        return;
+      }
+      const header = ['id', 'logged_at', 'local_date', 'local_time', 'period', 'volume', 'urgent'];
+      const rows = logs.map((l) => {
+        const d = new Date(l.logged_at);
+        return [
+          l.id,
+          l.logged_at,
+          getLocalDateKey(d),
+          formatTime(l.logged_at, true),
+          isNightTime(l.logged_at) ? 'Night' : 'Day',
+          l.volume || '',
+          l.urgent ? 'true' : 'false',
+        ].join(',');
+      });
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `urination-logs-${getLocalDateKey(new Date())}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Initial local load
+      logs = loadLocalLogs();
+      renderAll();
+
+      // Supabase initialization & auth listener
+      if (initSupabase()) {
+        const { data } = await supabaseClient.auth.getSession();
+        currentUser = data?.session?.user || null;
+        if (currentUser) {
+          await syncWithSupabase();
+        }
+        supabaseClient.auth.onAuthStateChange(async (event, session) => {
+          currentUser = session?.user || null;
+          renderAll();
+          if (event === 'SIGNED_IN' && currentUser) {
+            await syncWithSupabase();
+          }
+        });
+      }
+
+      // Live 1-second timer tick
+      setInterval(renderTimer, 1000);
+
+      // Tab buttons
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Log Pee
+      document.getElementById('btn-log-pee').addEventListener('click', () => {
+        void addLog();
+      });
+
+      // 24h / 12h toggle
+      document.getElementById('btn-format-pill').addEventListener('click', () => {
+        use24h = !use24h;
+        localStorage.setItem(FORMAT_KEY, String(use24h));
+        renderAll();
+      });
+
+      // Quick tags
+      document.querySelectorAll('.tag-vol-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!lastLoggedId) return;
+          const entry = logs.find((l) => l.id === lastLoggedId);
+          if (!entry) return;
+          const vol = btn.getAttribute('data-vol');
+          void updateLog(entry.id, { volume: entry.volume === vol ? null : vol });
+        });
+      });
+
+      document.getElementById('tag-urgent-btn').addEventListener('click', () => {
+        if (!lastLoggedId) return;
+        const entry = logs.find((l) => l.id === lastLoggedId);
+        if (!entry) return;
+        void updateLog(entry.id, { urgent: !entry.urgent });
+      });
+
+      // Delegated delete button click (Today & History lists)
+      document.getElementById('app-shell').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.btn-delete-row');
+        if (delBtn) {
+          openConfirmDelete(
+            delBtn.getAttribute('data-delete-id'),
+            delBtn.getAttribute('data-delete-time')
+          );
+          return;
+        }
+        const barBtn = e.target.closest('.bar-col');
+        if (barBtn) {
+          const dk = barBtn.getAttribute('data-date-key');
+          selectedDateKey = selectedDateKey === dk ? null : dk;
+          renderHistoryTab();
+        }
+      });
+
+      // History range toggle
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          historyRange = Number(btn.getAttribute('data-range'));
+          selectedDateKey = null;
+          renderHistoryTab();
+        });
+      });
+
+      document.getElementById('btn-hide-day').addEventListener('click', () => {
+        selectedDateKey = null;
+        renderHistoryTab();
+      });
+
+      document.getElementById('btn-history-refresh').addEventListener('click', () => {
+        if (currentUser) {
+          void syncWithSupabase();
+        } else {
+          showToast('Sign in to sync with cloud');
+        }
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+
+      // Auth Pill
+      document.getElementById('btn-auth-pill').addEventListener('click', () => {
+        if (currentUser) {
+          document.getElementById('account-email-text').textContent =
+            `Signed in as ${currentUser.email || 'user'}`;
+          document.getElementById('modal-account').classList.remove('hidden');
+        } else {
+          const { url, key } = getEffectiveConfig();
+          if (!url || !key) {
+            document.getElementById('cfg-url').value = localStorage.getItem(CFG_URL_KEY) || '';
+            document.getElementById('cfg-key').value = localStorage.getItem(CFG_KEY_KEY) || '';
+            document.getElementById('modal-config').classList.remove('hidden');
+            showToast('Set Supabase URL & Key first');
+            return;
+          }
+          openAuthModal('signin');
+        }
+      });
+
+      // Auth modal controls
+      document.getElementById('auth-switch-btn').addEventListener('click', () => {
+        openAuthModal(authMode === 'signin' ? 'signup' : 'signin');
+      });
+      document.getElementById('auth-cancel-btn').addEventListener('click', closeAuthModal);
+
+      document.getElementById('auth-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('auth-error-box');
+        const infoBox = document.getElementById('auth-info-box');
+        errBox.classList.add('hidden');
+        infoBox.classList.add('hidden');
+
+        if (!supabaseClient) {
+          errBox.textContent = 'Supabase is not configured. Tap the gear icon first.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        const submitBtn = document.getElementById('auth-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Please wait…';
+
+        try {
+          const res =
+            authMode === 'signin'
+              ? await supabaseClient.auth.signInWithPassword({ email, password })
+              : await supabaseClient.auth.signUp({ email, password });
+
+          if (res.error) {
+            errBox.textContent = res.error.message;
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          if (authMode === 'signup' && !res.data.session) {
+            infoBox.textContent =
+              'Check your email to confirm your account, or turn off Confirm email in Supabase.';
+            infoBox.classList.remove('hidden');
+            return;
+          }
+
+          document.getElementById('auth-password').value = '';
+          closeAuthModal();
+          showToast(authMode === 'signin' ? 'Signed in!' : 'Account created!');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = authMode === 'signin' ? 'Sign In' : 'Sign Up';
+        }
+      });
+
+      // Account modal
+      document.getElementById('account-cancel-btn').addEventListener('click', () => {
+        document.getElementById('modal-account').classList.add('hidden');
+      });
+      document.getElementById('account-signout-btn').addEventListener('click', async () => {
+        if (supabaseClient) {
+          await supabaseClient.auth.signOut();
+        }
+        currentUser = null;
+        document.getElementById('modal-account').classList.add('hidden');
+        renderAll();
+        showToast('Signed out');
+      });
+
+      // Delete confirm modal
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        pendingDeleteId = null;
+        document.getElementById('modal-confirm').classList.add('hidden');
+      });
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          void deleteLog(pendingDeleteId);
+          pendingDeleteId = null;
+        }
+        document.getElementById('modal-confirm').classList.add('hidden');
+      });
+
+      // Config modal
+      document.getElementById('btn-config').addEventListener('click', () => {
+        document.getElementById('cfg-url').value =
+          localStorage.getItem(CFG_URL_KEY) || SUPABASE_URL || '';
+        document.getElementById('cfg-key').value =
+          localStorage.getItem(CFG_KEY_KEY) || SUPABASE_ANON_KEY || '';
+        document.getElementById('modal-config').classList.remove('hidden');
+      });
+      document.getElementById('cfg-cancel-btn').addEventListener('click', () => {
+        document.getElementById('modal-config').classList.add('hidden');
+      });
+      document.getElementById('cfg-save-btn').addEventListener('click', async () => {
+        const url = document.getElementById('cfg-url').value.trim();
+        const key = document.getElementById('cfg-key').value.trim();
+        localStorage.setItem(CFG_URL_KEY, url);
+        localStorage.setItem(CFG_KEY_KEY, key);
+        document.getElementById('modal-config').classList.add('hidden');
+        if (initSupabase()) {
+          const { data } = await supabaseClient.auth.getSession();
+          currentUser = data?.session?.user || null;
+          renderAll();
+          showToast('Supabase connected!');
+          if (currentUser) await syncWithSupabase();
+        } else {
+          currentUser = null;
+          renderAll();
+          showToast('Saved (Local Guest mode)');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
